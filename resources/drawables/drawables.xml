@@ -1,0 +1,7 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none"/>
+    <bitmap id="Temperature" filename="temperature.svg" dithering="none"/>
+    <bitmap id="Battery" filename="battery.svg" dithering="none"/>
+    <bitmap id="Heart" filename="heart.svg" dithering="none"/>
+    <bitmap id="Steps" filename="steps.svg" dithering="none"/>
+</drawables>
