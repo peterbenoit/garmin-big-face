@@ -20,20 +20,14 @@ function temperatureConvertsAndRounds(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function batteryShowsDaysThenHours(logger as Test.Logger) as Boolean {
-    Test.assertEqual("9d", Format.batteryLeft(9.9f));
-    Test.assertEqual("1d", Format.batteryLeft(1.0f));
-    Test.assertEqual("12h", Format.batteryLeft(0.5f));
-    return true;
-}
-
-(:test)
-function stepsStayShort(logger as Test.Logger) as Boolean {
-    Test.assertEqual("0", Format.steps(0));
-    Test.assertEqual("999", Format.steps(999));
-    Test.assertEqual("8,032", Format.steps(8032));
-    Test.assertEqual("12.3k", Format.steps(12399));
-    Test.assertEqual("--", Format.steps(null));
+function progressStaysBetweenZeroAndOne(logger as Test.Logger) as Boolean {
+    Test.assertEqual(0.0f, Format.progress(0, 8000));
+    Test.assertEqual(0.5f, Format.progress(4000, 8000));
+    Test.assertEqual(1.0f, Format.progress(8000, 8000));
+    Test.assertEqual(1.0f, Format.progress(20000, 8000));
+    Test.assertEqual(0.0f, Format.progress(null, 8000));
+    Test.assertEqual(0.0f, Format.progress(500, null));
+    Test.assertEqual(0.0f, Format.progress(500, 0));
     return true;
 }
 

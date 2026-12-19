@@ -12,6 +12,7 @@ class BigFaceView extends WatchUi.WatchFace {
 
     private var _textFont as VectorFont;
     private var _timeFont as VectorFont;
+    private var _sleepTimeFont as VectorFont;
     private var _temperature as BitmapResource;
     private var _battery as BitmapResource;
     private var _heart as BitmapResource;
@@ -22,6 +23,7 @@ class BigFaceView extends WatchUi.WatchFace {
         WatchFace.initialize();
         _textFont = Layout.font(Layout.TEXT_SIZE);
         _timeFont = Layout.font(Layout.TIME_SIZE);
+        _sleepTimeFont = Layout.font(Layout.SLEEP_TIME_SIZE);
         _temperature = loadIcon(Rez.Drawables.Temperature);
         _battery = loadIcon(Rez.Drawables.Battery);
         _heart = loadIcon(Rez.Drawables.Heart);
@@ -45,24 +47,36 @@ class BigFaceView extends WatchUi.WatchFace {
     function onUpdate(dc as Dc) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
+        dc.setAntiAlias(true);
 
         if (_isAsleep) {
             // Burn-in protection: dim, few lit pixels, and moves each minute.
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            drawTimeAndDate(dc, (System.getClockTime().min % 5 - 2) * 8);
+            drawTimeAndDate(dc, _sleepTimeFont, Layout.SLEEP_SHIFT + (System.getClockTime().min % 5 - 2) * 8);
             return;
         }
 
+        Rings.drawBattery(dc, Readings.batteryLevel());
+        Rings.drawSteps(dc, Readings.stepProgress());
+        drawLegend(dc);
+
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        drawTimeAndDate(dc, 0);
-        drawRow(dc, Layout.UPPER_Y, [_temperature, Readings.temperature()], [_battery, Readings.battery()]);
-        drawRow(dc, Layout.LOWER_Y, [_heart, Readings.heartRate()], [_steps, Readings.steps()]);
+        drawTimeAndDate(dc, _timeFont, 0);
+        drawRow(dc, Layout.ROW_Y, [_heart, Readings.heartRate()], [_temperature, Readings.temperature()]);
     }
 
-    private function drawTimeAndDate(dc as Dc, shift as Number) as Void {
+    private function drawTimeAndDate(dc as Dc, timeFont as VectorFont, shift as Number) as Void {
         var x = dc.getWidth() / 2;
         dc.drawText(x, Layout.DATE_Y + shift, _textFont, Readings.date(), CENTERED);
-        dc.drawText(x, Layout.TIME_Y + shift, _timeFont, Readings.time(), CENTERED);
+        dc.drawText(x, Layout.TIME_Y + shift, timeFont, Readings.time(), CENTERED);
+    }
+
+    // Each icon sits beside the start of the ring it names.
+    private function drawLegend(dc as Dc) as Void {
+        var center = dc.getWidth() / 2;
+        var offset = Layout.COLUMN_GAP / 2;
+        dc.drawBitmap(center - offset - _battery.getWidth(), Layout.LEGEND_Y - _battery.getHeight() / 2, _battery);
+        dc.drawBitmap(center + offset, Layout.LEGEND_Y - _steps.getHeight() / 2, _steps);
     }
 
     private function drawRow(dc as Dc, y as Number, left as Item, right as Item) as Void {

@@ -27,8 +27,8 @@ module Readings {
     }
 
     (:live)
-    function battery() as String {
-        return Format.batteryLeft(System.getSystemStats().batteryInDays);
+    function batteryLevel() as Float {
+        return Format.progress(System.getSystemStats().battery, 100);
     }
 
     (:live)
@@ -50,14 +50,15 @@ module Readings {
     }
 
     (:live)
-    function steps() as String {
-        return Format.steps(ActivityMonitor.getInfo().steps);
+    function stepProgress() as Float {
+        var info = ActivityMonitor.getInfo();
+        return Format.progress(info.steps, info.stepGoal);
     }
 
     (:sample) function time() as String { return Format.time(0, 58, false); }
     (:sample) function date() as String { return "Wed 28"; }
     (:sample) function temperature() as String { return Format.fahrenheit(40); }
-    (:sample) function battery() as String { return Format.batteryLeft(12.5f); }
+    (:sample) function batteryLevel() as Float { return 0.65f; }
     (:sample) function heartRate() as String { return Format.heartRate(188); }
-    (:sample) function steps() as String { return Format.steps(28888); }
+    (:sample) function stepProgress() as Float { return 0.8f; }
 }
