@@ -23,7 +23,8 @@ module Readings {
     (:live)
     function temperature() as String {
         var conditions = Weather.getCurrentConditions();
-        return Format.fahrenheit(conditions == null ? null : conditions.temperature);
+        var isFahrenheit = System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
+        return Format.temperature(conditions == null ? null : conditions.temperature, isFahrenheit);
     }
 
     (:live)
@@ -57,7 +58,7 @@ module Readings {
 
     (:sample) function time() as String { return Format.time(0, 58, false); }
     (:sample) function date() as String { return "Wed 28"; }
-    (:sample) function temperature() as String { return Format.fahrenheit(40); }
+    (:sample) function temperature() as String { return Format.temperature(40, true); }
     (:sample) function batteryLevel() as Float { return 0.65f; }
     (:sample) function heartRate() as String { return Format.heartRate(188); }
     (:sample) function stepProgress() as Float { return 0.8f; }

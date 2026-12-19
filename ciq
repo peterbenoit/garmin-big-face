@@ -26,7 +26,7 @@ start_simulator() {
 }
 
 case "$action" in
-    build) compile -f monkey.jungle -r -o "bin/BigFace-$device.prg" ;;
+    build) compile -f monkey.jungle -r -o "bin/HalfRings-$device.prg" ;;
     test)  compile -f monkey.jungle -t -o "bin/test-$device.prg"; start_simulator; "$bin/monkeydo" "bin/test-$device.prg" "$device" -t ;;
     run)   compile -f monkey.jungle -o "bin/run-$device.prg"; start_simulator; "$bin/monkeydo" "bin/run-$device.prg" "$device" ;;
     sample) compile -f sample.jungle -o "bin/sample-$device.prg"; start_simulator; "$bin/monkeydo" "bin/sample-$device.prg" "$device" ;;

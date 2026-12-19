@@ -12,10 +12,12 @@ function timeHandlesMidnightNoonAnd24Hour(logger as Test.Logger) as Boolean {
 
 (:test)
 function temperatureConvertsAndRounds(logger as Test.Logger) as Boolean {
-    Test.assertEqual("32°", Format.fahrenheit(0));
-    Test.assertEqual("72°", Format.fahrenheit(22));
-    Test.assertEqual("-4°", Format.fahrenheit(-20));
-    Test.assertEqual("--", Format.fahrenheit(null));
+    Test.assertEqual("32°", Format.temperature(0, true));
+    Test.assertEqual("72°", Format.temperature(22, true));
+    Test.assertEqual("-4°", Format.temperature(-20, true));
+    Test.assertEqual("22°", Format.temperature(22, false));
+    Test.assertEqual("-20°", Format.temperature(-20, false));
+    Test.assertEqual("--", Format.temperature(null, true));
     return true;
 }
 

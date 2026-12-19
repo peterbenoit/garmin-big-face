@@ -14,11 +14,12 @@ module Format {
         return (hour12 == 0 ? 12 : hour12).toString() + ":" + minutes;
     }
 
-    function fahrenheit(celsius as Numeric?) as String {
+    function temperature(celsius as Numeric?, isFahrenheit as Boolean) as String {
         if (celsius == null) {
             return MISSING;
         }
-        return Math.round(celsius * 1.8 + 32).toNumber().toString() + "°";
+        var degrees = isFahrenheit ? celsius * 1.8 + 32 : celsius;
+        return Math.round(degrees).toNumber().toString() + "°";
     }
 
     function heartRate(bpm as Number?) as String {

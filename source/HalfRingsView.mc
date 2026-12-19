@@ -5,7 +5,7 @@ import Toybox.WatchUi;
 
 typedef Item as [BitmapResource, String];
 
-class BigFaceView extends WatchUi.WatchFace {
+class HalfRingsView extends WatchUi.WatchFace {
 
     private const CENTERED = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
     private const LEFT = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;

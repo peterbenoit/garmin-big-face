@@ -14,7 +14,7 @@ function widestValuesFitInsideTheRings(logger as Test.Logger) as Boolean {
     var dateRoom = Layout.widthAt(Layout.DATE_Y, textHeight);
     var time = dc.getTextWidthInPixels("20:08", Layout.font(Layout.TIME_SIZE));
     var timeRoom = Layout.widthAt(Layout.TIME_Y, Layout.digitHeight(Layout.TIME_SIZE));
-    var row = new BigFaceView().rowWidth(dc,
+    var row = new HalfRingsView().rowWidth(dc,
         [WatchUi.loadResource(Rez.Drawables.Heart) as BitmapResource, "188"],
         [WatchUi.loadResource(Rez.Drawables.Temperature) as BitmapResource, "108°"]);
     var rowRoom = Layout.widthAt(Layout.ROW_Y, textHeight);
